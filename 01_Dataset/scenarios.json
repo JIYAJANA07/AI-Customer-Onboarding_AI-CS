@@ -1,0 +1,5 @@
+[
+  {"name":"Maya Chen","plan":"Basic","goal":"Personal productivity","reminders":true,"channel":"In-app"},
+  {"name":"Jordan Silva","plan":"Pro","goal":"Team collaboration","reminders":true,"channel":"Email simulation"},
+  {"name":"Avery Brooks","plan":"Enterprise","goal":"Secure rollout","reminders":false,"channel":"In-app"}
+]

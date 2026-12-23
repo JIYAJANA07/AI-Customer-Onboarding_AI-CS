@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>FlowDesk Customer Onboarding | Case Study 198</title>
+<style>
+:root { color-scheme: light; font: 16px/1.65 system-ui, sans-serif; color: #192d37; background: #f2f6f4; }
+body { margin: 0; }
+main { max-width: 48rem; margin: auto; padding: clamp(1.25rem, 5vw, 4rem); background: white; }
+header { border-bottom: 3px solid #126558; padding-bottom: 1.5rem; }
+header > p:first-child { color: #126558; font-weight: 700; }
+h1 { font-size: clamp(2.1rem, 6vw, 3.65rem); line-height: 1.08; margin: .35em 0; letter-spacing: -.045em; }
+h2 { font-size: 1.45rem; line-height: 1.25; margin-top: 2em; }
+h3 { font-size: 1.05rem; margin-bottom: .25rem; }
+h3 + p { margin-top: 0; }
+li + li { margin-top: .35rem; }
+a { color: #126558; text-underline-offset: .2em; }
+nav { margin: 1rem 0; }
+@media print {
+  :root { background: white; font-size: 11pt; }
+  main { max-width: none; padding: 0; }
+  nav { display: none; }
+  h2, h3 { break-after: avoid; }
+}
+</style>
+</head>
+<body>
+<main>
+<header>
+<p>Case Study 198 · Project Report</p>
+<h1>FlowDesk Customer Onboarding</h1>
+<p>A prototype for guiding new customers through setup, measuring verified progress, and routing stalled accounts to support.</p>
+</header>
+<nav aria-label="Report downloads"><a href="FlowDesk_Project_Report.docx" download>Download the Word report</a></nav>
+<section>
+<h2>Project objective</h2>
+<p>New customers need setup steps suited to their plan and goals. Support teams also need to see where customers get stuck. FlowDesk combines a personalized checklist, contextual guidance, and an activity report to demonstrate how both needs can be met in one workflow.</p>
+</section>
+<section>
+<h2>How onboarding works</h2>
+<ol>
+<li>A controlled signup verifies a fictional account and selects the ordered checklist for its plan and goal.</li>
+<li>Customers can open an interactive walkthrough and written instructions for each step. The FlowDesk Guide uses the selected step and verified progress to explain setup and suggest the next action. Changes to workspace notifications or reminder settings require confirmation.</li>
+<li>The workflow records a verified event when a valid setup action succeeds. Progress is calculated from those events, so opening a walkthrough or repeating a completed action leaves the count unchanged.</li>
+<li>When the demo clock triggers a review, 24 hours of inactivity makes a reminder eligible and 72 hours triggers support escalation for an incomplete step. Reminder preferences control whether the message is generated and whether it appears in-app or as a simulated email. Repeated review avoids duplicate records.</li>
+<li>Reports aggregate verified progress, reminders, and support tasks for the customers in the current browser session.</li>
+</ol>
+</section>
+<section>
+<h2>Demonstrated customer journeys</h2>
+<h3>Maya Chen · Basic · Personal productivity</h3>
+<p>Maya follows the profile walkthrough and confirms notifications. The demo generates an in-app reminder and escalates a stalled workspace step. Maya finishes all four setup steps.</p>
+<h3>Jordan Silva · Pro · Team collaboration</h3>
+<p>Jordan sets up a profile and workspace, then invites a fictional teammate. Turning reminders off suppresses them. After opting into simulated email and advancing the clock, Jordan gets a simulated reminder and an integration support task at 3 of 5 steps.</p>
+<h3>Avery Brooks · Enterprise · Secure rollout</h3>
+<p>Avery attempts SSO before creating a workspace. The failed prerequisite creates a support task immediately. Inactivity later escalates the workspace step. Reminders stay suppressed, and retrying SSO after creating the workspace brings progress to 3 of 5 steps.</p>
+</section>
+<section>
+<h2>Architecture</h2>
+<p>The responsive frontend uses React, TypeScript, and Vite. A Node.js server serves the built interface and a same-origin JSON API. The setup catalog defines plan and goal requirements. The workflow module validates input, records verified events, evaluates reminders and support rules, and aggregates reports. One server process stores browser session state in a local JSON file using atomic writes.</p>
+</section>
+<section>
+<h2>Validation and results</h2>
+<p>The recorded release QA run passed 33 of 33 automated checks. These comprised 12 API and workflow checks, 14 expanded browser checks, four browser end-to-end flows, two launch checks, and one performance check. Strict TypeScript compilation, the production build, and the dependency audit passed separately. Coverage included the three customer journeys, the nine plan and goal combinations, retry deduplication, persistence, and responsive behavior in Chrome.</p>
+<p>In the recorded local performance run, one demo session contained 96 fictional customers and processed 480 API mutations. Initial UI readiness measured 65 ms and API request latency at the 95th percentile measured 1 ms. These measurements describe the local QA environment.</p>
+</section>
+<section>
+<h2>Scope and limitations</h2>
+<p>The prototype uses fictional customers, a rule-based guide, interactive walkthroughs, simulated email, a local support queue, and an on-demand demo clock. The release QA covered the local application. Live CRM, email, task, and model integrations, recorded video, non-Chrome browsers, physical mobile devices, screen-reader conformance, and multi-process storage durability remain outside the verified scope.</p>
+</section>
+<section>
+<h2>Project evidence</h2>
+<ul>
+<li>Project README — local setup, architecture, and reproduction steps.</li>
+<li>Release QA report — test counts, results, performance, and remaining scope.</li>
+<li>Requirement coverage — 15 project deliverables mapped to implementation and verification.</li>
+</ul>
+</section>
+</main>
+</body>
+</html>

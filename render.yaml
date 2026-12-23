@@ -1,0 +1,24 @@
+services:
+  - type: web
+    name: flowdesk-onboarding
+    runtime: node
+    plan: free
+    buildCommand: npm ci --include=dev && npm run build
+    startCommand: npm start
+    healthCheckPath: /healthz
+    envVars:
+      - key: NODE_VERSION
+        value: "24"
+      - key: GROQ_API_KEY
+        sync: false
+      - key: GROQ_REQUIRED
+        value: "true"
+      - key: GROQ_MODEL
+        value: "openai/gpt-oss-20b"
+
+  - type: web
+    name: flowdesk-onboarding-report
+    runtime: static
+    rootDir: Final_Report/site
+    buildCommand: test -s index.html && test -s FlowDesk_Project_Report.docx
+    staticPublishPath: .

@@ -1,0 +1,60 @@
+{
+  "name": "Case Study 198 — AI-Powered Customer Onboarding Journey",
+  "trigger": {
+    "event": "customer_verified",
+    "source": "FlowDesk Controlled Signup / CRM Webhook",
+    "idempotencyKey": "customerId:type:step"
+  },
+  "accountData": {
+    "plans": ["Basic", "Pro", "Enterprise"],
+    "goals": ["Personal productivity", "Team collaboration", "Secure rollout"],
+    "progressSource": "verified_product_events_only"
+  },
+  "userControls": {
+    "workspaceNotifications": ["on", "off"],
+    "onboardingReminders": ["on", "off"],
+    "channels": ["In-app", "Email simulation"],
+    "reminderFrequenciesHours": [24, 48, 72],
+    "confirmation": "single-use customer-scoped token"
+  },
+  "stages": [
+    {
+      "id": "verified-onboarding-start",
+      "onEvent": "customer_verified",
+      "agents": ["signup", "grounded-next-step", "crm-sync", "email-composer"],
+      "actions": [
+        { "system": "CRM", "operation": "upsert_account_onboarding_stage", "fields": ["plan", "planFeatures", "goal", "stage", "completed", "total", "preferences"] },
+        { "system": "Email", "operation": "send_tailored_onboarding_checklist", "includes": ["planFeatures", "orderedChecklist", "helpLinks", "reminderCadence"] }
+      ]
+    },
+    {
+      "id": "verified-step-progress",
+      "onEvent": ["profile_completed", "workspace_created", "first_task_created", "team_invited", "integration_configured", "admin_configured", "sso_configured", "routine_saved", "board_saved", "review_saved"],
+      "agents": ["step-<id>", "grounded-next-step", "crm-sync"],
+      "actions": [
+        { "system": "CRM", "operation": "update_verified_completion_and_stage" },
+        { "system": "Workspace", "operation": "emit_workspace_notice_if_enabled" }
+      ]
+    },
+    {
+      "id": "critical-failure-escalation",
+      "onEvent": "critical_setup_failure",
+      "agents": ["recovery", "task-triage", "crm-sync"],
+      "actions": [
+        { "system": "Task Tool", "operation": "create_high_priority_support_task", "dedupeKey": "customerId:step:reason" },
+        { "system": "CRM", "operation": "record_blocker_stage" }
+      ]
+    },
+    {
+      "id": "inactivity-and-stall-review",
+      "onSchedule": "demo_clock_or_review_trigger",
+      "thresholds": { "reminderHours": "customer.preferences.reminderHours (24 | 48 | 72)", "supportHours": 72 },
+      "agents": ["reminder-review", "support-review", "email-composer", "task-triage", "crm-sync", "cohort-analyst", "reports"],
+      "actions": [
+        { "system": "Email / In-app", "operation": "send_reminder_if_opted_in_and_due" },
+        { "system": "Task Tool", "operation": "create_stalled_support_task_at_72h" },
+        { "system": "Reports", "operation": "aggregate_completion_and_support_metrics" }
+      ]
+    }
+  ]
+}

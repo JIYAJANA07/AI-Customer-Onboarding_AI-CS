@@ -1,0 +1,103 @@
+v24.14.0
+11.9.0
+
+added 25 packages, and audited 26 packages in 505ms
+
+8 packages are looking for funding
+  run `npm fund` for details
+
+found 0 vulnerabilities
+
+> build
+> tsc --noEmit && vite build
+
+vite v8.4.2 building client environment for production...
+transforming...
+✓ 15 modules transformed.
+rendering chunks...
+computing gzip size...
+dist/index.html                   0.49 kB │ gzip:  0.32 kB
+dist/assets/index-COg7c9HN.css    9.70 kB │ gzip:  3.09 kB
+dist/assets/index-AQWBk_ef.js   209.36 kB │ gzip: 65.27 kB
+
+✓ built in 130ms
+
+> test
+> node --test test/api.test.mjs test/qa-api.test.mjs
+
+✔ Maya / Basic stalls once, receives an in-app reminder, and completes all four steps (41.016292ms)
+✔ Jordan / Pro changes preferences, verifies setup, and gets simulated email and support (10.814625ms)
+✔ Avery / Enterprise rejects unsupported changes and escalates verified failure and inactivity (8.976375ms)
+✔ Controlled signup validates selections and customer sessions enforce scope and action allowlists (12.097625ms)
+✔ QA-A01 HTTP methods, static assets, syntax, size, schema and safe errors (35.375333ms)
+✔ QA-A02 each of the nine plan/goal combinations yields its ordered required checklist (10.999791ms)
+✔ QA-A03 concurrent retries create one account and event; restart preserves results (8.836125ms)
+✔ QA-A04 elapsed-time thresholds just before, at and after 24h and 72h (8.868459ms)
+✔ QA-A05 persistence failure rolls back setup, confirm, support, reminders and clock (10.259833ms)
+✔ QA-A06 supported guide settings confirm, race, cancel and persist across reloads (17.409166ms)
+✔ QA-A07 same-origin and session scope, expiration, unknown events and safe guide replies (15.62025ms)
+✔ QA-A08 malformed or unverified history stays out of authoritative progress (0.147375ms)
+ℹ tests 12
+ℹ suites 0
+ℹ pass 12
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 151.664833
+
+> test:browser
+> node test/browser.mjs
+
+PASS Maya / Basic · guide, confirmation and cancellation, in-app reminder, stall, recovery, 4/4 and reload
+PASS Jordan / Pro · 3/5 verified, reminder suppression, simulated email, stalled integration, aggregate reporting
+PASS Avery / Enterprise · mobile drawer, unsupported request, critical SSO failure, stall, reminders suppressed, 3/5 verified
+Expected negative-path console entry: Failed to load resource: the server responded with a status of 422 (Unprocessable Entity)
+PASS controlled signup, goal variation, manual support, and no unexpected console, asset, or request errors
+
+> test:launch
+> node test/launch.mjs
+
+The request id "/private/tmp/flowdesk-release.iXuutR/.flowdesk-launch-L7jaUj/dev/sessions.json" is outside of Vite serving allow list.
+
+- /private/tmp/flowdesk-release.iXuutR
+
+Refer to docs https://vite.dev/config/server-options.html#server-fs-allow for configurations and more details.
+
+PASS npm run dev serves the dashboard, verifies signup, and blocks the private store
+PASS npm run start serves the dashboard, verifies signup, and blocks the private store
+
+> test:qa
+> node --test test/qa-browser.test.mjs
+
+Chrome 158.0.8127.108 · Node v24.14.0
+✔ QA-B01 layout and essential controls at 1440×900 (934.762417ms)
+✔ QA-B01 layout and essential controls at 1280×720 (653.174541ms)
+✔ QA-B01 layout and essential controls at 768×1024 (765.928667ms)
+✔ QA-B01 layout and essential controls at 390×844 (733.173291ms)
+✔ QA-B01 layout and essential controls at 320×640 (746.934ms)
+QA contrast ratios 8.87, 6.36
+✔ QA-B02 keyboard, focus, control names and sampled contrast (279.417709ms)
+✔ QA-B03 startup loading, malformed response, offline retry and recovery (375.860334ms)
+✔ QA-B04 interrupted committed signup retries without duplicate effects (308.129292ms)
+✔ QA-B05 slow guide, clarification, safe text and failure recover through the interface (427.185333ms)
+✔ QA-B06 real storage outage shows failed confirmation and allows safe retry (490.110958ms)
+✔ QA-B07 clearing the demo session blocks stale writes and reload recovers (354.649791ms)
+✔ QA-B08 all guide setting directions agree with Preferences after refresh (882.107125ms)
+✔ QA-B09 live backend stops and restarts without losing customer progress (590.260041ms)
+✔ QA-B10 a hung startup request times out and can recover (10595.583667ms)
+ℹ tests 14
+ℹ suites 0
+ℹ pass 14
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 18329.902833
+
+> test:performance
+> node test/performance.mjs
+
+{"customers":96,"verifiedEvents":480,"requests":480,"initial":65,"checklist":26,"guide":110,"frame":34,"report":41,"apiP95":1,"storeBytes":152285}
+PASS local performance baseline
+found 0 vulnerabilities
