@@ -85,3 +85,8 @@ See the [submission checklist and CRM → email → support workflow](Final_Repo
 - Verification applies to controlled fictional signup and validated local actions. Team invitations, integration, and SSO use demo settings.
 - Email simulation and the support queue stay in the local app. Run workflow review from the Demo clock in Reports. There is no background scheduler.
 - The JSON store is designed for one local server process. Browser sessions are for the demo. Production deployment would require real authentication, account authorization, and operational storage.
+## Live Demo
+
+The AI-Powered Customer Onboarding Journey is deployed on Render.
+
+[Launch Live Application](https://ai-customer-onboarding-ai-cs.onrender.com)
